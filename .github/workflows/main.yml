@@ -1,0 +1,19 @@
+name: my first pipeline
+
+on: workflow_dispatch
+
+jobs:
+  keerthana-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: print Hello Keerthana!
+        run: echo "Hello Keerthana!"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: check java version
+        run: java -version
